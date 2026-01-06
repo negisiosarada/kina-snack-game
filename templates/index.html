@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>キナさんのおやつタイム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- 背景 -->
+        <div class="background">
+            <img src="{{ url_for('static', filename='images/background.jpg') }}" alt="背景" id="bg-img"
+                onerror="this.style.display='none'">
+        </div>
+
+        <!-- タイトル -->
+        <h1 class="game-title">キナさんにおやつをあげよう！</h1>
+
+        <!-- ゲームエリア -->
+        <div class="play-area">
+            <!-- キナさん（ドロップターゲット） -->
+            <div id="kina-container" class="kina-container">
+                <img src="{{ url_for('static', filename='images/kina.jpg') }}" alt="キナさん" id="kina-img">
+                <div id="mouth-zone" class="mouth-zone"></div>
+            </div>
+
+            <!-- おやつ（ドラッグ要素） -->
+            <div id="treat-container" class="treat-container">
+                <img src="{{ url_for('static', filename='images/treat.jpg') }}" alt="おやつ" id="treat-img"
+                    draggable="true">
+            </div>
+        </div>
+
+        <!-- 成功演出オーバーレイ -->
+        <div id="success-overlay" class="success-overlay hidden">
+            <div class="message-box">
+                <h2 class="success-message">当たり！</h2>
+            </div>
+            <div class="video-container">
+                <video id="success-video" hidden>
+                    <source src="{{ url_for('static', filename='videos/success.mp4') }}" type="video/mp4">
+                    あなたのブラウザは動画タグに対応していません。
+                </video>
+            </div>
+            <button id="reset-btn" class="reset-btn">もう一回あげる！</button>
+        </div>
+
+        <!-- 音声要素 -->
+        <audio id="success-audio">
+            <source src="{{ url_for('static', filename='videos/voice.mp3') }}" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
